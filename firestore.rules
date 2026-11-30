@@ -1,0 +1,431 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened primitive helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'itramjanislam@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // Encrypted Inquiry schema validation blueprint (Zero-Knowledge E2EE)
+    function isValidEncryptedInquiry(data) {
+      return data.keys().hasAll([
+          'isEncrypted',
+          'encryptionVersion',
+          'ciphertext',
+          'encryptedKey',
+          'iv',
+          'source',
+          'status',
+          'adminNotesCiphertext',
+          'adminNotesEncryptedKey',
+          'adminNotesIv',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'isEncrypted',
+          'encryptionVersion',
+          'ciphertext',
+          'encryptedKey',
+          'iv',
+          'source',
+          'status',
+          'adminNotesCiphertext',
+          'adminNotesEncryptedKey',
+          'adminNotesIv',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.isEncrypted == true
+        && data.encryptionVersion is string && data.encryptionVersion == 'RSA-OAEP-256+AES-256-GCM-v1'
+        && data.ciphertext is string && data.ciphertext.size() >= 16 && data.ciphertext.size() <= 16000
+        && data.encryptedKey is string && data.encryptedKey.size() >= 16 && data.encryptedKey.size() <= 1024
+        && data.iv is string && data.iv.size() >= 8 && data.iv.size() <= 64
+        && data.source is string && data.source in ['home_brief', 'contact_page']
+        && data.status is string && data.status in ['new', 'contacted', 'in_progress', 'completed', 'archived']
+        && data.adminNotesCiphertext is string && data.adminNotesCiphertext.size() <= 10000
+        && data.adminNotesEncryptedKey is string && data.adminNotesEncryptedKey.size() <= 1024
+        && data.adminNotesIv is string && data.adminNotesIv.size() <= 64
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Legacy (pre-vault) Inquiry schema validation blueprint
+    function isValidLegacyInquiry(data) {
+      return data.keys().hasAll([
+          'name',
+          'contact',
+          'projectType',
+          'budget',
+          'timeline',
+          'details',
+          'source',
+          'status',
+          'adminNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'contact',
+          'projectType',
+          'budget',
+          'timeline',
+          'details',
+          'source',
+          'status',
+          'adminNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.contact is string && data.contact.size() >= 3 && data.contact.size() <= 160
+        && data.projectType is string && data.projectType in ['ecommerce', 'landing', 'corporate', 'custom_app', 'redesign', 'other']
+        && data.budget is string && data.budget in ['under_30k', '35k_70k', '70k_150k', 'above_150k', 'custom', 'not_specified']
+        && data.timeline is string && data.timeline in ['urgent', 'normal', 'relaxed', 'planning', 'not_specified']
+        && data.details is string && data.details.size() >= 5 && data.details.size() <= 3000
+        && data.source is string && data.source in ['home_brief', 'contact_page']
+        && data.status is string && data.status in ['new', 'contacted', 'in_progress', 'completed', 'archived']
+        && data.adminNotes is string && data.adminNotes.size() <= 2000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // AdminAccount schema validation blueprint
+    function isValidAdminAccount(data) {
+      return data.keys().hasAll(['email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.role is string && data.role in ['super_admin', 'admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Public RSA Encryption Vault Key blueprint
+    function isValidVaultPublic(data) {
+      return data.keys().hasAll([
+          'algorithm',
+          'publicKeySpki',
+          'keyFingerprint',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'algorithm',
+          'publicKeySpki',
+          'keyFingerprint',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.algorithm is string && data.algorithm == 'RSA-OAEP-256+AES-256-GCM-v1'
+        && data.publicKeySpki is string && data.publicKeySpki.size() >= 128 && data.publicKeySpki.size() <= 2048
+        && data.keyFingerprint is string && data.keyFingerprint.size() >= 16 && data.keyFingerprint.size() <= 128
+        && data.updatedBy is string && data.updatedBy == request.auth.uid && data.updatedBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Private Passphrase-Encrypted RSA Key Envelope blueprint
+    function isValidVaultPrivate(data) {
+      return data.keys().hasAll([
+          'algorithm',
+          'kdf',
+          'kdfIterations',
+          'salt',
+          'iv',
+          'encryptedPrivateKey',
+          'keyFingerprint',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'algorithm',
+          'kdf',
+          'kdfIterations',
+          'salt',
+          'iv',
+          'encryptedPrivateKey',
+          'keyFingerprint',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.algorithm is string && data.algorithm == 'RSA-OAEP-256+AES-256-GCM-v1'
+        && data.kdf is string && data.kdf == 'PBKDF2-SHA256'
+        && data.kdfIterations is int && data.kdfIterations >= 100000 && data.kdfIterations <= 1000000
+        && data.salt is string && data.salt.size() >= 12 && data.salt.size() <= 128
+        && data.iv is string && data.iv.size() >= 8 && data.iv.size() <= 64
+        && data.encryptedPrivateKey is string && data.encryptedPrivateKey.size() >= 256 && data.encryptedPrivateKey.size() <= 8192
+        && data.keyFingerprint is string && data.keyFingerprint.size() >= 16 && data.keyFingerprint.size() <= 128
+        && data.updatedBy is string && data.updatedBy == request.auth.uid && data.updatedBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Super Admin Editable Site Content blueprint (native Firestore maps & bounded lists)
+    function isValidSiteContent(data) {
+      return data.keys().hasAll([
+          'brand',
+          'contact',
+          'services',
+          'projects',
+          'skills',
+          'testimonials',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'brand',
+          'contact',
+          'services',
+          'projects',
+          'skills',
+          'testimonials',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.brand is map
+        && data.brand.developerName is string && data.brand.developerName.size() >= 1 && data.brand.developerName.size() <= 120
+        && data.brand.roleTitle is string && data.brand.roleTitle.size() >= 1 && data.brand.roleTitle.size() <= 120
+        && data.brand.heroHeadlineHighlight is string && data.brand.heroHeadlineHighlight.size() >= 1 && data.brand.heroHeadlineHighlight.size() <= 160
+        && data.brand.heroSubheadline is string && data.brand.heroSubheadline.size() >= 1 && data.brand.heroSubheadline.size() <= 800
+        && data.brand.profilePhoto is string && data.brand.profilePhoto.size() >= 1 && data.brand.profilePhoto.size() <= 1000
+        && data.brand.stats is list && data.brand.stats.size() <= 8 && (data.brand.stats.size() == 0 || data.brand.stats[0] is map)
+        && data.brand.techStack is list && data.brand.techStack.size() <= 20 && (data.brand.techStack.size() == 0 || data.brand.techStack[0] is string)
+        && data.contact is map
+        && data.contact.directEmail is string && data.contact.directEmail.size() >= 3 && data.contact.directEmail.size() <= 160
+        && data.contact.officialEmail is string && data.contact.officialEmail.size() >= 3 && data.contact.officialEmail.size() <= 160
+        && data.contact.whatsappDisplay is string && data.contact.whatsappDisplay.size() >= 3 && data.contact.whatsappDisplay.size() <= 60
+        && data.contact.whatsappRaw is string && data.contact.whatsappRaw.size() >= 3 && data.contact.whatsappRaw.size() <= 30
+        && data.services is map
+        && data.services.heroTitle is string && data.services.heroTitle.size() >= 1 && data.services.heroTitle.size() <= 240
+        && data.services.pricingPlans is list && data.services.pricingPlans.size() <= 12 && (data.services.pricingPlans.size() == 0 || data.services.pricingPlans[0] is map)
+        && data.services.workflowSteps is list && data.services.workflowSteps.size() <= 10 && (data.services.workflowSteps.size() == 0 || data.services.workflowSteps[0] is map)
+        && data.projects is list && data.projects.size() <= 30 && (data.projects.size() == 0 || data.projects[0] is map)
+        && data.skills is map
+        && data.skills.heroTitle is string && data.skills.heroTitle.size() >= 1 && data.skills.heroTitle.size() <= 240
+        && data.skills.metrics is list && data.skills.metrics.size() <= 8 && (data.skills.metrics.size() == 0 || data.skills.metrics[0] is map)
+        && data.skills.frontendSkills is list && data.skills.frontendSkills.size() <= 15 && (data.skills.frontendSkills.size() == 0 || data.skills.frontendSkills[0] is map)
+        && data.testimonials is list && data.testimonials.size() <= 30 && (data.testimonials.size() == 0 || data.testimonials[0] is map)
+        && data.updatedBy is string && data.updatedBy == request.auth.uid && data.updatedBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Client project briefs & contact inquiries (PII strictly isolated & E2EE supported)
+    match /inquiries/{inquiryId} {
+      allow get: if isVerifiedUser() && isValidId(inquiryId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+
+      // Visitors can create encrypted inquiries (preferred) or pre-vault legacy inquiries
+      allow create: if isValidId(inquiryId)
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isValidEncryptedInquiry(incoming())
+            && incoming().adminNotesCiphertext == ''
+            && incoming().adminNotesEncryptedKey == ''
+            && incoming().adminNotesIv == ''
+          )
+          ||
+          (
+            isValidLegacyInquiry(incoming())
+            && incoming().adminNotes == ''
+          )
+        );
+
+      // Only verified admins can update follow-up status, encrypted notes, or upgrade legacy -> encrypted
+      allow update: if isVerifiedUser()
+        && isValidId(inquiryId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Update status & encrypted admin notes on an already-encrypted inquiry
+          (
+            ('isEncrypted' in existing())
+            && existing().isEncrypted == true
+            && isValidEncryptedInquiry(incoming())
+            && incoming().isEncrypted == existing().isEncrypted
+            && incoming().encryptionVersion == existing().encryptionVersion
+            && incoming().ciphertext == existing().ciphertext
+            && incoming().encryptedKey == existing().encryptedKey
+            && incoming().iv == existing().iv
+            && incoming().source == existing().source
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'adminNotesCiphertext',
+              'adminNotesEncryptedKey',
+              'adminNotesIv',
+              'updatedAt'
+            ])
+            && isAdmin()
+          )
+          ||
+          // Action 2: Upgrade a legacy plaintext inquiry into a permanently encrypted inquiry
+          (
+            !('isEncrypted' in existing())
+            && isValidEncryptedInquiry(incoming())
+            && incoming().source == existing().source
+            && isBootstrappedAdmin()
+          )
+          ||
+          // Action 3: Update status & notes on a legacy inquiry before encryption upgrade
+          (
+            !('isEncrypted' in existing())
+            && isValidLegacyInquiry(incoming())
+            && incoming().name == existing().name
+            && incoming().contact == existing().contact
+            && incoming().projectType == existing().projectType
+            && incoming().budget == existing().budget
+            && incoming().timeline == existing().timeline
+            && incoming().details == existing().details
+            && incoming().source == existing().source
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt'])
+            && isAdmin()
+          )
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(inquiryId) && isAdmin();
+    }
+
+    // Admin registry collection
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && (isBootstrappedAdmin() || request.auth.uid == adminId);
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isBootstrappedAdmin()
+        && isValidId(adminId)
+        && isValidAdminAccount(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isBootstrappedAdmin()
+        && isValidId(adminId)
+        && isValidAdminAccount(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'role', 'updatedAt']);
+
+      allow delete: if isBootstrappedAdmin() && isValidId(adminId) && request.auth.uid != adminId;
+    }
+
+    // Zero-Knowledge Encryption Vault keys (strict split: public key vs encrypted private key)
+    match /security/vault_public {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if isBootstrappedAdmin()
+        && isValidVaultPublic(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isBootstrappedAdmin()
+        && isValidVaultPublic(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'algorithm',
+          'publicKeySpki',
+          'keyFingerprint',
+          'updatedBy',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    match /security/vault_private {
+      allow get: if isBootstrappedAdmin();
+      allow list: if false;
+
+      allow create: if isBootstrappedAdmin()
+        && isValidVaultPrivate(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isBootstrappedAdmin()
+        && isValidVaultPrivate(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'algorithm',
+          'kdf',
+          'kdfIterations',
+          'salt',
+          'iv',
+          'encryptedPrivateKey',
+          'keyFingerprint',
+          'updatedBy',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // Super Admin full website CMS content
+    match /site_content/main {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if isBootstrappedAdmin()
+        && isValidSiteContent(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isBootstrappedAdmin()
+        && isValidSiteContent(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'brand',
+          'contact',
+          'services',
+          'projects',
+          'skills',
+          'testimonials',
+          'updatedBy',
+          'updatedAt'
+        ]);
+
+      allow delete: if isBootstrappedAdmin();
+    }
+  }
+}

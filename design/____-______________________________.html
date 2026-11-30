@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="bn"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed-dim": "#4cd7f6",
+          "surface-container-high": "#222a3d",
+          "secondary-container": "#03b5d3",
+          "error-container": "#93000a",
+          "on-error": "#690005",
+          "on-surface-variant": "#c7c4d7",
+          "surface-container-low": "#131b2e",
+          "on-secondary-fixed": "#001f26",
+          "surface-container-highest": "#2d3449",
+          "tertiary-fixed-dim": "#4edea3",
+          "surface-dim": "#0b1326",
+          "outline": "#908fa0",
+          "on-background": "#dae2fd",
+          "surface-variant": "#2d3449",
+          "outline-variant": "#464554",
+          "error": "#ffb4ab",
+          "surface-bright": "#31394d",
+          "on-tertiary-container": "#000703",
+          "surface-container-lowest": "#060e20",
+          "on-tertiary": "#003824",
+          "on-secondary": "#003640",
+          "background": "#0b1326",
+          "tertiary-container": "#00885d",
+          "surface-container": "#171f33",
+          "on-secondary-fixed-variant": "#004e5c",
+          "secondary": "#4cd7f6",
+          "tertiary-fixed": "#6ffbbe",
+          "on-primary": "#1000a9",
+          "on-primary-container": "#0d0096",
+          "on-error-container": "#ffdad6",
+          "on-surface": "#dae2fd",
+          "primary-container": "#8083ff",
+          "inverse-primary": "#494bd6",
+          "primary-fixed": "#e1e0ff",
+          "inverse-on-surface": "#283044",
+          "on-tertiary-fixed-variant": "#005236",
+          "on-tertiary-fixed": "#002113",
+          "secondary-fixed": "#acedff",
+          "surface": "#0b1326",
+          "tertiary": "#4edea3",
+          "on-primary-fixed-variant": "#2f2ebe",
+          "primary": "#c0c1ff",
+          "primary-fixed-dim": "#c0c1ff",
+          "inverse-surface": "#dae2fd",
+          "on-secondary-container": "#00424e",
+          "on-primary-fixed": "#07006c",
+          "surface-tint": "#c0c1ff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "margin": "2rem",
+          "space-sm": "0.5rem",
+          "gutter-mobile": "1rem",
+          "margin-mobile": "1rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "headline-lg-mobile": [
+            "Hind Siliguri"
+          ],
+          "label-lg": [
+            "Hind Siliguri"
+          ],
+          "label-sm": [
+            "Hind Siliguri"
+          ],
+          "headline-lg": [
+            "Hind Siliguri"
+          ],
+          "headline-md": [
+            "Hind Siliguri"
+          ],
+          "display-hero-mobile": [
+            "Hind Siliguri"
+          ],
+          "body-sm": [
+            "Hind Siliguri"
+          ],
+          "headline-sm": [
+            "Hind Siliguri"
+          ],
+          "label-md": [
+            "Hind Siliguri"
+          ],
+          "display-hero": [
+            "Hind Siliguri"
+          ],
+          "body-md": [
+            "Hind Siliguri"
+          ],
+          "body-lg": [
+            "Hind Siliguri"
+          ]
+        },
+        "fontSize": {
+          "headline-lg-mobile": [
+            "28px",
+            {
+              "lineHeight": "38px",
+              "letterSpacing": "0",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "40px",
+            {
+              "lineHeight": "52px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "28px",
+            {
+              "lineHeight": "38px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-hero-mobile": [
+            "36px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-sm": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "22px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "500"
+            }
+          ],
+          "display-hero": [
+            "56px",
+            {
+              "lineHeight": "72px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "16px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "30px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Sayed Ramjan Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrB2pthsxclwY9_7uuocCpsd1DiPPDGvHkfwsIiYav0MxkfypTorh0Mf241MiMtTkFWQ_oYeaQhohyvEMjC3g6xbqnG4uvRhEwsxZOFUoPDZxRwcOOkglhabFKo7KEfAYb2N3pEcQC72Of7YubTjoEDtVXdW_DQTrjtQpzKlNk1zpHeGsH3zxPCBuYpmMYjVJCMM4YkElHNMn06tePlXVX6UIvg6QnqBeJk7q_a7_sv5zQ"/><a class="flex flex-col" data-path="home" href="#"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">সায়েদ রমজান ইসলাম</span><span class="font-label-sm text-label-sm text-secondary leading-tight mt-0.5">ফুল স্ট্যাক ডেভেলপার</span></a></div><nav class="hidden lg:flex items-center gap-space-xs p-1 rounded-full bg-surface-container-lowest/60 backdrop-blur-md" data-active-classes="bg-surface-container-high text-primary font-bold"><a aria-current="page" class="px-space-md py-space-xs rounded-full transition-all bg-surface-container-high text-primary font-bold" data-path="home" href="#">হোম</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="services" href="#">সার্ভিসসমূহ</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="projects" href="#">প্রজেক্টস</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="skills" href="#">দক্ষতা</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="contact" href="#">যোগাযোগ</a></nav><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-2 px-space-sm py-1 rounded-full bg-surface-container-low"><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGOdgeNErGKIEjt0mtNgsuQunP6HLArN1MyGcg66rOb3xM3-VTyREyUyaXG80KWiucI9R3cjyI5pmEerSNSZdmjG9LFlwMY_eOkm4wbwIP5FCHZnCVxvZvIWxNWeu6hedIyajk6ICtgg5RWBpdfdW5J1qF8JjJ60m_NGN82iPAhMcwvapbiKzscvfoKuJ1ISc9EviYlLAyGLtyA5BAzfu5kXHnS5fmufHY0mshjj4S"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-tertiary ring-2 ring-surface"></span></div><span class="font-label-sm text-label-sm text-tertiary pr-1.5 hidden xl:inline-block">কাজের জন্য প্রস্তুত</span></div><a class="flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container hover:text-on-primary transition-all shadow-[0_0_20px_rgba(99,102,241,0.35)]" data-path="contact" href="#"><span>প্রজেক্ট আলোচনা করুন</span><span class="material-symbols-outlined text-base">arrow_forward</span></a></div></div></header><main class="w-full pt-20 bg-surface flex-1"><div class="flex flex-col w-full overflow-hidden">
+<!-- Decorative Ambient Backdrops -->
+<div class="relative w-full">
+<div class="absolute top-10 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+<div class="absolute top-80 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+<div class="absolute top-[1200px] left-10 w-[500px] h-[500px] bg-tertiary/5 rounded-full blur-[160px] pointer-events-none -z-10"></div>
+<!-- 1. HERO SECTION -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 pt-10 pb-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Hero Left Column: Copy & CTA -->
+<div class="lg:col-span-7 flex flex-col items-start space-y-6">
+<!-- Availability Pill -->
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-container-high/70 backdrop-blur-md shadow-sm">
+<span class="flex h-2.5 w-2.5 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary"></span>
+</span>
+<span class="font-label-md text-label-md text-secondary">⚡ যেকোনো ধরণের ওয়েবসাইট তৈরিতে পারদর্শী</span>
+</div>
+<!-- Main Bold Headline -->
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight">
+            আপনার ব্যবসার জন্য <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-tertiary">আধুনিক, প্রিমিয়াম</span> ও দ্রুতগতির ওয়েবসাইট তৈরি করুন
+          </h1>
+<!-- Subheadline -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            আমি সায়েদ রমজান ইসলাম—ই-কমার্স, ল্যান্ডিং পেজ, ব্লগ, কাস্টম ওয়েব অ্যাপ থেকে শুরু করে যেকোনো জটিল ডিজিটাল প্ল্যাটফর্ম আধুনিক প্রযুক্তিতে নির্ভুল ও নিখুঁতভাবে ডেভেলপ করি।
+          </p>
+<!-- Action CTA Group -->
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-[0_0_25px_rgba(192,193,255,0.35)] hover:shadow-[0_0_35px_rgba(192,193,255,0.55)] hover:bg-primary-container hover:text-on-primary transition-all duration-300" href="#projects">
+<span>আমার কাজ দেখুন</span>
+<span class="material-symbols-outlined text-xl">arrow_outward</span>
+</a>
+<a class="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-surface-container-high/90 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest hover:text-secondary transition-all duration-300" href="#contact">
+<span class="material-symbols-outlined text-secondary">forum</span>
+<span>বিনামূল্যে পরামর্শ নিন</span>
+</a>
+</div>
+<!-- Quick Micro Metrics Pill List -->
+<div class="pt-6 flex flex-wrap items-center gap-y-3 gap-x-6 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-lg">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface">১০০% কাস্টম কোডিং</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg">speed</span>
+<span class="font-label-sm text-label-sm text-on-surface">আল্ট্রা-ফাস্ট পেজ লোডিং</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">devices</span>
+<span class="font-label-sm text-label-sm text-on-surface">রেসপন্সিভ মোবাইল ডিজাইন</span>
+</div>
+</div>
+</div>
+<!-- Hero Right Column: Profile Showcase & Floating Bento Stack -->
+<div class="lg:col-span-5 relative flex justify-center">
+<!-- Outer Decorative Card Frame -->
+<div class="w-full max-w-md bg-surface-container-low/90 backdrop-blur-2xl p-6 rounded-2xl shadow-2xl relative">
+<!-- Floating Code Pill Badge -->
+<div class="absolute -top-4 -right-4 bg-surface-container-highest/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl">code</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface">ক্লিন কোড স্ট্যান্ডার্ড</span>
+<span class="font-body-sm text-[11px] text-tertiary">Next.js • Node • Tailwind</span>
+</div>
+</div>
+<!-- Profile Image Container -->
+<div class="relative w-full aspect-square rounded-xl overflow-hidden shadow-inner bg-surface-container">
+<img alt="সায়েদ রমজান ইসলাম" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGOdgeNErGKIEjt0mtNgsuQunP6HLArN1MyGcg66rOb3xM3-VTyREyUyaXG80KWiucI9R3cjyI5pmEerSNSZdmjG9LFlwMY_eOkm4wbwIP5FCHZnCVxvZvIWxNWeu6hedIyajk6ICtgg5RWBpdfdW5J1qF8JjJ60m_NGN82iPAhMcwvapbiKzscvfoKuJ1ISc9EviYlLAyGLtyA5BAzfu5kXHnS5fmufHY0mshjj4S"/>
+<!-- Gradient Bottom Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<!-- Identity Details Overlaid -->
+<div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">সায়েদ রমজান ইসলাম</h3>
+<p class="font-label-sm text-label-sm text-secondary">ফুল-স্ট্যাক ওয়েব ডেভেলপার ও ইঞ্জিনিয়ার</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high/80 backdrop-blur-md flex items-center justify-center text-tertiary shadow-sm">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+</div>
+</div>
+<!-- Tech Badges Cloud -->
+<div class="mt-5 pt-4">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">টেকনোলজি স্ট্যাক</span>
+<span class="font-label-sm text-label-sm text-secondary">লেটেস্ট ফ্রেমওয়ার্ক</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface hover:text-primary transition-colors">React</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface hover:text-secondary transition-colors">Next.js 14</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface hover:text-tertiary transition-colors">Node.js</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface hover:text-primary transition-colors">Tailwind CSS</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface hover:text-secondary transition-colors">MongoDB</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface hover:text-tertiary transition-colors">WordPress / Shopify</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface hover:text-primary transition-colors">Python</span>
+</div>
+</div>
+<!-- Floating Status Ribbon -->
+<div class="mt-4 p-3 rounded-lg bg-surface-container-highest/60 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-body-sm text-body-sm text-on-surface">চলতি মাসে ৩টি নতুন প্রজেক্ট স্লট খালি</span>
+</div>
+<a class="font-label-sm text-label-sm text-secondary hover:underline" href="#contact">বুক করুন →</a>
+</div>
+</div>
+</div>
+</div>
+<!-- High-Impact Statistics Counter Bar -->
+<div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-surface-container-low/70 backdrop-blur-xl shadow-xl">
+<div class="flex flex-col p-4 rounded-xl bg-surface-container/50">
+<div class="flex items-baseline gap-1">
+<span class="font-display-hero text-headline-lg text-transparent bg-clip-text bg-gradient-to-r from-on-surface to-secondary">৫০+</span>
+</div>
+<span class="font-headline-sm text-label-lg text-on-surface mt-1">সফল প্রজেক্ট ডেলিভারি</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">দেশি ও আন্তর্জাতিক ক্লায়েন্ট</span>
+</div>
+<div class="flex flex-col p-4 rounded-xl bg-surface-container/50">
+<div class="flex items-baseline gap-1">
+<span class="font-display-hero text-headline-lg text-transparent bg-clip-text bg-gradient-to-r from-on-surface to-tertiary">১০০%</span>
+</div>
+<span class="font-headline-sm text-label-lg text-on-surface mt-1">ক্লায়েন্ট সন্তুষ্টি</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">টাইমলি ডেলিভারি ও সাপোর্ট</span>
+</div>
+<div class="flex flex-col p-4 rounded-xl bg-surface-container/50">
+<div class="flex items-baseline gap-1">
+<span class="font-display-hero text-headline-lg text-transparent bg-clip-text bg-gradient-to-r from-on-surface to-primary">৪+</span>
+</div>
+<span class="font-headline-sm text-label-lg text-on-surface mt-1">বছরের অভিজ্ঞতা</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">প্রফেশনাল ওয়েব ডেভেলপমেন্ট</span>
+</div>
+<div class="flex flex-col p-4 rounded-xl bg-surface-container/50">
+<div class="flex items-baseline gap-1">
+<span class="font-display-hero text-headline-lg text-transparent bg-clip-text bg-gradient-to-r from-on-surface to-secondary">২৪/৭</span>
+</div>
+<span class="font-headline-sm text-label-lg text-on-surface mt-1">টেকনিক্যাল সাপোর্ট</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">সর্বদা সহযোগিতায় নিয়োজিত</span>
+</div>
+</div>
+</section>
+</div>
+<!-- 2. COMPREHENSIVE SERVICES HIGHLIGHTS (BENTO GRID) -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-20 w-full" id="services">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm mb-3">
+<span class="material-symbols-outlined text-sm">view_quilt</span>
+<span>সার্ভিস এক্সিলেন্স</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">যেকোনো ধরণের ওয়েবসাইট সমাধান</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">
+          আপনার ব্যবসার ব্র্যান্ড ভ্যালু ও সেলস বহুগুণ বাড়াতে আধুনিক প্রযুক্তি ও আকর্ষণীয় ইউজার ইন্টারফেসের সমন্বয়ে তৈরি করি নির্ভরযোগ্য ওয়েবসাইট।
+        </p>
+</div>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest hover:text-secondary transition-colors self-start md:self-auto" href="#contact">
+<span>সকল সার্ভিস দেখুন</span>
+<span class="material-symbols-outlined text-base">east</span>
+</a>
+</div>
+<!-- Bento 4-Card Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Card 1: E-commerce (Large span 7) -->
+<div class="md:col-span-7 bg-surface-container-low/80 backdrop-blur-md p-8 rounded-2xl flex flex-col justify-between hover:bg-surface-container-high/90 transition-all duration-300 shadow-lg group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/20 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">shopping_cart_checkout</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-secondary">পেমেন্ট গেটওয়ে ইন্টিগ্রেশন</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">ই-কমার্স ওয়েবসাইট</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">
+            বিকাশ, নগদ, রকেট, ভিসা/মাস্টারকার্ড এবং স্ট্রাইপ গেটওয়েসহ সম্পূর্ণ সুরক্ষিত অনলাইন শপ। রিয়েল-টাইম ইনভেন্টরি, কাস্টমার অর্ডার ট্র্যাকিং ও দ্রুত চেকআউট সিস্টেম।
+          </p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">bKash, Nagad, Stripe এপিআই</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">অটোমেটিক ইনভয়েস জেনারেটর</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-semibold">ফুল শপ সেটআপ →</span>
+</div>
+</div>
+<!-- Card 2: High-converting Landing Page (Span 5) -->
+<div class="md:col-span-5 bg-surface-container-low/80 backdrop-blur-md p-8 rounded-2xl flex flex-col justify-between hover:bg-surface-container-high/90 transition-all duration-300 shadow-lg group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">ads_click</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-primary">উচ্চ কনভার্সন রেট</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">হাই-কনভার্টিং ল্যান্ডিং পেজ</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">
+            টার্গেটেড কাস্টমারদের আকর্ষণ করার জন্য আকর্ষণীয় সেলস ফানেল, বিজ্ঞাপন-বান্ধব অপ্টিমাইজড পেজ এবং লিড কালেক্টর ফর্ম।
+          </p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">bolt</span>
+<span class="font-label-sm text-label-sm text-on-surface">১ সেকেন্ডের নিচে লোড স্পিড</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary">A/B টেস্ট রেডি</span>
+</div>
+</div>
+<!-- Card 3: Corporate & Business Websites (Span 5) -->
+<div class="md:col-span-5 bg-surface-container-low/80 backdrop-blur-md p-8 rounded-2xl flex flex-col justify-between hover:bg-surface-container-high/90 transition-all duration-300 shadow-lg group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-container/20 flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">corporate_fare</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-tertiary">ব্র্যান্ড অথোরিটি</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">কর্পোরেট ও বিজনেস ওয়েবসাইট</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">
+            কোম্পানির বিশ্বস্ততা বৃদ্ধি ও আন্তর্জাতিক মানের ডিজিটাল ব্র্যান্ডিং। লিড জেনারেশন, টিম শোকেস এবং ক্লায়েন্ট প্রেজেন্টেশন ফ্রেমওয়ার্ক।
+          </p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">এসইও অপটিমাইজড স্ট্রাকচার</span>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+</div>
+<!-- Card 4: Custom Full-Stack Web Application (Span 7) -->
+<div class="md:col-span-7 bg-surface-container-low/80 backdrop-blur-md p-8 rounded-2xl flex flex-col justify-between hover:bg-surface-container-high/90 transition-all duration-300 shadow-lg group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/20 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">developer_board</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-secondary">SaaS • CRM • Portal</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">কাস্টম ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">
+            যেকোনো জটিল বিজনেস লজিক, এডমিন ড্যাশবোর্ড, ডাটাবেজ আর্কিটেকচার, এআই এপিআই ইন্টিগ্রেশন এবং কাস্টম ওয়েব পোর্টাল ডেভেলপমেন্ট।
+          </p>
+</div>
+<!-- Inline Visual Tech Spec Diagram -->
+<div class="p-4 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm grid grid-cols-3 gap-3 text-center">
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="font-label-sm text-label-sm text-primary block font-bold">Node / Express</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant">REST &amp; GraphQL API</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="font-label-sm text-label-sm text-secondary block font-bold">PostgreSQL / Mongo</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant">রিলেশনাল ডাটাবেজ</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="font-label-sm text-label-sm text-tertiary block font-bold">Next.js SSR</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant">ডায়নামিক ইউজার ইন্টারফেস</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. FEATURED PROJECTS SHOWCASE -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-20 w-full" id="projects">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm mb-3">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+<span>সাম্প্রতিক কাজসমূহ</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">নির্বাচিত প্রজেক্ট শোকেস</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">
+          বাস্তব ব্যবসা এবং আন্তর্জাতিক ক্লায়েন্টদের জন্য নির্মিত কিছু সফল ও উচ্চ পারফর্ম্যান্স ওয়েব সলিউশন।
+        </p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-4 py-2 rounded-full bg-primary/20 text-primary font-label-sm text-label-sm">সকল প্রজেক্ট</span>
+<span class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface cursor-pointer">ই-কমার্স</span>
+<span class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface cursor-pointer">SaaS</span>
+</div>
+</div>
+<!-- Project Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Project 1 -->
+<div class="bg-surface-container-low/90 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col group">
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern dark-mode Bangladeshi e-commerce website interface on laptop mockup, showing elegant clothing and electronics catalog, sleek bKash and Nagad payment options, minimalist futuristic aesthetic in indigo and teal lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDvqV4T3LGrEvApTe_9iOs9Sp_RHPGH2XpNXW1FKphnLz_znj6qT_POCnZdrCMxndyKwnWfpX88zdW8PT7-5sVCPmRk07kBmTMn65c2Ir4H35NNFzDc-PQUFAkfiLIauIW4geuxWo3h_zCUzEv7dMxIxnR7In3ykUNGI-X-0VLosanQxMlh19KmRZNyqQNYZZngXx86eskW-vLQxuR1VjE0wFpT-T0OsXcvZ3tW6He"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md font-label-sm text-label-sm text-secondary">ই-কমার্স প্ল্যাটফর্ম</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-secondary transition-colors">বাজারলাইফ অনলাইন শপিং</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+              স্বয়ংক্রিয় পেমেন্ট, কাস্টমার প্রোফাইল এবং ইনভেন্টরি ম্যানেজমেন্ট সংবলিত একটি পূর্ণাঙ্গ ই-কমার্স ইকমার্স শপ।
+            </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">Next.js</span>
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">Tailwind</span>
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">bKash PGW</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#contact">
+<span>লাইভ প্রিভিউ দেখুন</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="bg-surface-container-low/90 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col group">
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High converting SaaS analytics dashboard interface with glowing cyan data charts, purple progress rings, modern Bengali typography, dark glassy UI layout, professional corporate presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgDcFubWk0-FQsDYpFzq6S-1l1Pu2CtbJIuT1xi4UW4CvwTpuQAz_DBwYa8yy5mpJmzdohBUrf2BjKAFptRX_GbNcesdCYMDuDocbp6wSzgAcWgkDRi0wfomzyZXm6UROipO96ScQq6rypExDtVxZwY-S5Gu0pNwYHtYPwRanVDlSkQMDSL40bByZsKeu5G2t6__NQdL8Wd18fgW6XNuNANlDnBsOGDXe0YattL5Yj"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md font-label-sm text-label-sm text-tertiary">SaaS ড্যাশবোর্ড</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-tertiary transition-colors">ইনভেন্টরি প্লাস ক্লাউড ইআরপি</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+              বিজনেস সেলস এনালাইসিস, স্টক অ্যালার্ট ও মাল্টি-ইউজার রোল বেসড অথেন্টিকেশন সিস্টেমের অত্যাধুনিক ওয়েব সফটওয়্যার।
+            </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">React</span>
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">Node.js</span>
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">MongoDB</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#contact">
+<span>লাইভ প্রিভিউ দেখুন</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="bg-surface-container-low/90 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col group">
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern corporate financial consulting website design displayed on tablet screen mockup, clean typography, navy and cyan color palette, interactive appointment booking widget, stylish premium layout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYpBd3EiJMgYzDyCnXGEq52HcdgKcl8CyC57rq4qFnLQOX0oDLBSt-v8yjbSGJUwjCD4gJTjiit4XVTbu7pPVN3w18ocPRbcUEbf3MNA7m8AYJDQ-IiMhZE05pgDWeGcSkbBNbpHb6ydNo9kJ5wUizX2ciSpwxzKQbMX_zRc-chWLKdUGNA0sS67oDlqh5HEfqqjJpFi05RemE5ZsKmG0TIYHNxOrgkyYIYMMrWpgp"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md font-label-sm text-label-sm text-primary">কর্পোরেট সাইট</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">অ্যাপেক্স ক্যাপিটাল গ্লোবাল</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+              আন্তর্জাতিক বিনিয়োগকারী ও ক্লায়েন্টদের জন্য প্রিমিয়াম ডিজাইন, ক্যালেন্ডার বুকিং এবং ডায়নামিক নিউজলেটার হাব।
+            </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">Next.js SSR</span>
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">Framer Motion</span>
+<span class="px-2.5 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">PostgreSQL</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-label-md text-primary hover:text-secondary transition-colors" href="#contact">
+<span>লাইভ প্রিভিউ দেখুন</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. CLIENT TESTIMONIALS (ক্লায়েন্ট রিভিউ) -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-20 w-full">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-tertiary font-label-sm text-label-sm mb-3">
+<span class="material-symbols-outlined text-sm">hotel_class</span>
+<span>ক্লায়েন্ট অভিজ্ঞতা</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">ক্লায়েন্টরা আমার কাজে যা বলছেন</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+        সঠিক সময়ে ডেলিভারি, আধুনিক কোড কোয়ালিটি ও সার্বক্ষণিক যোগাযোগে শতভাগ ক্লায়েন্ট নির্ভরতা।
+      </p>
+</div>
+<!-- Testimonials Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Review 1 -->
+<div class="bg-surface-container-low/80 backdrop-blur-md p-8 rounded-2xl flex flex-col justify-between shadow-lg">
+<div class="space-y-4">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic leading-relaxed">
+            "সায়েদ ভাই আমাদের অনলাইন স্টোরের জন্য অসাধারণ একটি ই-কমার্স প্ল্যাটফর্ম তৈরি করে দিয়েছেন। বিকাশ-নগদ পেমেন্ট সেটআপ একদম নিখুঁত হয়েছে। কাজের স্পিড সত্যিই প্রশংসনীয়!"
+          </p>
+</div>
+<div class="pt-6 mt-6 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-headline-sm text-secondary font-bold">
+            র
+          </div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">রাফাত হাসান</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">প্রতিষ্ঠাতা, ঢাকা ট্রেন্ড ফ্যাশন</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-low/80 backdrop-blur-md p-8 rounded-2xl flex flex-col justify-between shadow-lg">
+<div class="space-y-4">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic leading-relaxed">
+            "আমাদের রিয়েল এস্টেট এজেন্সির ল্যান্ডিং পেজ মাত্র ৪ দিনে ডেলিভারি দিয়েছেন। সাইটটি এত ফাস্ট লোড হয় যে আমাদের বিজ্ঞাপনের সেলস কনভার্সন রেট দ্বিগুণ হয়ে গেছে!"
+          </p>
+</div>
+<div class="pt-6 mt-6 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-headline-sm text-primary font-bold">
+            ত
+          </div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">তানভীর মাহমুদ</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">মার্কেটিং হেড, প্রপার্টি ভিস্তা</p>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container-low/80 backdrop-blur-md p-8 rounded-2xl flex flex-col justify-between shadow-lg">
+<div class="space-y-4">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic leading-relaxed">
+            "Sayed is a phenomenal full-stack developer. He built our custom SaaS dashboard with React &amp; Node.js effortlessly. Great communication and exceptional technical competence."
+          </p>
+</div>
+<div class="pt-6 mt-6 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-headline-sm text-tertiary font-bold">
+            D
+          </div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">David Miller</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">CTO, CloudSync Solutions (UK)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. DIRECT PROJECT INQUIRY CTA & CONTACT FORM BANNER -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-20 w-full mb-12" id="contact">
+<div class="relative rounded-3xl bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest p-8 lg:p-14 overflow-hidden shadow-2xl">
+<!-- Glow effect -->
+<div class="absolute -right-20 -bottom-20 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+<!-- Inquiry Left Copy -->
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/80 text-secondary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>সরাসরি প্রজেক্ট আলোচনা</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">
+            আপনার নতুন ওয়েবসাইট প্রজেক্টটি শুরু করতে প্রস্তুত?
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            যেকোনো প্রশ্ন, আইডিয়া শেয়ার বা আপনার ব্যবসার উপযোগী সেরা টেকনোলজি বেছে নিতে আজই মেসেজ দিন। আমি দ্রুত সাড়া দেব।
+          </p>
+<!-- Contact Quick Handles -->
+<div class="space-y-4 pt-2">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">সরাসরি ইমেইল</span>
+<span class="font-label-lg text-label-lg text-on-surface">sayedramjan.dev@gmail.com</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">হোয়াটসঅ্যাপ চ্যাট</span>
+<span class="font-label-lg text-label-lg text-on-surface">+৮৮০ ১৭XX-XXXXXX</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Direct Message Form -->
+<div class="lg:col-span-6 bg-surface-container-lowest/90 backdrop-blur-xl p-8 rounded-2xl shadow-xl">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">প্রজেক্ট ব্রিফ পাঠান</h3>
+<form class="space-y-4" id="contactForm" onsubmit="event.preventDefault(); document.getElementById('formSuccess').classList.remove('hidden'); this.reset();">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">আপনার নাম</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary font-body-md text-body-md" placeholder="উদাঃ সাকিব আহমেদ" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">ইমেইল বা ফোন নম্বর</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary font-body-md text-body-md" placeholder="উদাঃ sakib@business.com অথবা ০১৭xxxxxxxx" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">প্রজেক্টের ধরন</label>
+<select class="w-full px-4 py-3 rounded-lg bg-surface-container text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-body-md text-body-md">
+<option value="ecommerce">ই-কমার্স ওয়েবসাইট</option>
+<option value="landing">হাই-কনভার্টিং ল্যান্ডিং পেজ</option>
+<option value="corporate">কর্পোরেট বিজনেস ওয়েবসাইট</option>
+<option value="webapp">কাস্টম ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন</option>
+<option value="other">অন্যান্য / রি-ডিজাইন</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">প্রজেক্ট সম্পর্কিত বিস্তারিত</label>
+<textarea class="w-full px-4 py-3 rounded-lg bg-surface-container text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary font-body-md text-body-md" placeholder="আপনার রিকোয়ারমেন্টস এবং বাজেট সম্পর্কিত কিছু তথ্য লিখুন..." required="" rows="3"></textarea>
+</div>
+<button class="w-full py-4 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-[0_0_20px_rgba(192,193,255,0.35)] hover:bg-primary-container transition-all flex items-center justify-center gap-2" type="submit">
+<span>মেসেজ পাঠান</span>
+<span class="material-symbols-outlined">send</span>
+</button>
+</form>
+<div class="hidden mt-4 p-4 rounded-lg bg-tertiary-container/30 text-tertiary flex items-center gap-3" id="formSuccess">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-body-md text-body-md">ধন্যবাদ! আপনার বার্তা সফলভাবে পাঠানো হয়েছে। অতিশীঘ্রই যোগাযোগ করা হবে।</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-xl relative overflow-hidden"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col items-center md:items-start gap-1"><div class="flex items-center gap-2"><img alt="Sayed Ramjan Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrB2pthsxclwY9_7uuocCpsd1DiPPDGvHkfwsIiYav0MxkfypTorh0Mf241MiMtTkFWQ_oYeaQhohyvEMjC3g6xbqnG4uvRhEwsxZOFUoPDZxRwcOOkglhabFKo7KEfAYb2N3pEcQC72Of7YubTjoEDtVXdW_DQTrjtQpzKlNk1zpHeGsH3zxPCBuYpmMYjVJCMM4YkElHNMn06tePlXVX6UIvg6QnqBeJk7q_a7_sv5zQ"/><span class="font-headline-sm text-headline-sm text-on-surface">সায়েদ রমজান ইসলাম</span></div><p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">© ২০২৫ সায়েদ রমজান ইসলাম | সর্বস্বত্ব সংরক্ষিত</p></div><div class="flex items-center gap-space-sm"><a aria-label="GitHub" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined text-xl">terminal</span></a><a aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined text-xl">work</span></a><a aria-label="Facebook" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined text-xl">public</span></a><a aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined text-xl">chat</span></a><a aria-label="Email" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-all" href="#"><span class="material-symbols-outlined text-xl">mail</span></a></div></div></footer></body></html>

@@ -1,0 +1,403 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A client project brief or contact inquiry stored in Firestore. When the Super Admin encryption vault is enabled, all sensitive client fields are stored exclusively as RSA-OAEP-256 + AES-256-GCM ciphertext.",
+      "type": "object",
+      "properties": {
+        "isEncrypted": {
+          "type": "boolean",
+          "description": "Whether the inquiry payload is end-to-end encrypted before leaving the browser"
+        },
+        "encryptionVersion": {
+          "type": "string",
+          "description": "Cryptographic envelope identifier",
+          "enum": [
+            "RSA-OAEP-256+AES-256-GCM-v1"
+          ]
+        },
+        "ciphertext": {
+          "type": "string",
+          "description": "Base64-encoded AES-256-GCM ciphertext of the inquiry JSON payload",
+          "minLength": 16,
+          "maxLength": 16000
+        },
+        "encryptedKey": {
+          "type": "string",
+          "description": "Base64-encoded RSA-OAEP-256 wrapped ephemeral AES key",
+          "minLength": 16,
+          "maxLength": 1024
+        },
+        "iv": {
+          "type": "string",
+          "description": "Base64-encoded 12-byte AES-GCM initialization vector",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "adminNotesCiphertext": {
+          "type": "string",
+          "description": "Base64-encoded AES-256-GCM ciphertext of internal admin notes",
+          "minLength": 0,
+          "maxLength": 10000
+        },
+        "adminNotesEncryptedKey": {
+          "type": "string",
+          "description": "Base64-encoded RSA-OAEP-256 wrapped AES key for admin notes",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "adminNotesIv": {
+          "type": "string",
+          "description": "Base64-encoded IV for encrypted admin notes",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "description": "Legacy plaintext client full name (pre-vault fallback only)",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "contact": {
+          "type": "string",
+          "description": "Legacy plaintext client contact (pre-vault fallback only)",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "projectType": {
+          "type": "string",
+          "description": "Legacy plaintext project type",
+          "enum": [
+            "ecommerce",
+            "landing",
+            "corporate",
+            "custom_app",
+            "redesign",
+            "other"
+          ]
+        },
+        "budget": {
+          "type": "string",
+          "description": "Legacy plaintext budget bracket",
+          "enum": [
+            "under_30k",
+            "35k_70k",
+            "70k_150k",
+            "above_150k",
+            "custom",
+            "not_specified"
+          ]
+        },
+        "timeline": {
+          "type": "string",
+          "description": "Legacy plaintext timeline",
+          "enum": [
+            "urgent",
+            "normal",
+            "relaxed",
+            "planning",
+            "not_specified"
+          ]
+        },
+        "details": {
+          "type": "string",
+          "description": "Legacy plaintext project details",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "source": {
+          "type": "string",
+          "description": "Form origin where the inquiry was submitted",
+          "enum": [
+            "home_brief",
+            "contact_page"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "description": "Admin follow-up workflow status",
+          "enum": [
+            "new",
+            "contacted",
+            "in_progress",
+            "completed",
+            "archived"
+          ]
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Legacy plaintext internal admin notes",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when inquiry was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when inquiry was last updated"
+        }
+      },
+      "required": [
+        "source",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Authorized administrator account profile allowed to access the Admin Portal and manage client inquiries.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email address",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Administrator display name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "description": "Administrator privilege level",
+          "enum": [
+            "super_admin",
+            "admin"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin profile was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin profile was last updated"
+        }
+      },
+      "required": [
+        "email",
+        "displayName",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EncryptionVaultPublic": {
+      "title": "EncryptionVaultPublic",
+      "description": "Public RSA-OAEP-256 encryption key published by the Super Admin so visitors encrypt inquiries end-to-end before writing to Firestore.",
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "RSA-OAEP-256+AES-256-GCM-v1"
+          ]
+        },
+        "publicKeySpki": {
+          "type": "string",
+          "description": "Base64-encoded SPKI RSA public key",
+          "minLength": 128,
+          "maxLength": 2048
+        },
+        "keyFingerprint": {
+          "type": "string",
+          "description": "SHA-256 hex fingerprint of the public key",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the Super Admin who initialized or rotated the vault",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "algorithm",
+        "publicKeySpki",
+        "keyFingerprint",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EncryptionVaultPrivate": {
+      "title": "EncryptionVaultPrivate",
+      "description": "Passphrase-protected encrypted RSA private key envelope readable exclusively by the Super Admin.",
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "RSA-OAEP-256+AES-256-GCM-v1"
+          ]
+        },
+        "kdf": {
+          "type": "string",
+          "enum": [
+            "PBKDF2-SHA256"
+          ]
+        },
+        "kdfIterations": {
+          "type": "number",
+          "description": "PBKDF2 iteration count (>= 100000)"
+        },
+        "salt": {
+          "type": "string",
+          "description": "Base64-encoded random salt for PBKDF2",
+          "minLength": 12,
+          "maxLength": 128
+        },
+        "iv": {
+          "type": "string",
+          "description": "Base64-encoded random 12-byte IV for AES-256-GCM",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "encryptedPrivateKey": {
+          "type": "string",
+          "description": "Base64-encoded AES-256-GCM encrypted PKCS#8 RSA private key",
+          "minLength": 256,
+          "maxLength": 8192
+        },
+        "keyFingerprint": {
+          "type": "string",
+          "description": "SHA-256 hex fingerprint matching vault_public",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "algorithm",
+        "kdf",
+        "kdfIterations",
+        "salt",
+        "iv",
+        "encryptedPrivateKey",
+        "keyFingerprint",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Complete editable portfolio website configuration managed exclusively by the Super Admin and read publicly by site visitors.",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "object",
+          "description": "Developer identity, hero copy, profile photo, logo, stats, and footer copyright"
+        },
+        "contact": {
+          "type": "object",
+          "description": "Public contact channels, email, WhatsApp, location, and form headers"
+        },
+        "services": {
+          "type": "object",
+          "description": "Services hero copy, pricing plans, and 5-step workflow"
+        },
+        "projects": {
+          "type": "array",
+          "description": "Portfolio project showcase items (max 30)"
+        },
+        "skills": {
+          "type": "object",
+          "description": "Skills page hero, bento metric cards, and frontend progress meters"
+        },
+        "testimonials": {
+          "type": "array",
+          "description": "Client testimonial cards (max 30)"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brand",
+        "contact",
+        "services",
+        "projects",
+        "skills",
+        "testimonials",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/Inquiry"
+      },
+      "description": "Client project briefs and contact inquiries (end-to-end encrypted when vault is active; strictly admin-only readable/manageable)."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminAccount"
+      },
+      "description": "Admin accounts registry for the portfolio Admin Portal."
+    },
+    "/security/vault_public": {
+      "schema": {
+        "$ref": "#/entities/EncryptionVaultPublic"
+      },
+      "description": "Public RSA-OAEP-256 encryption key readable by visitors to encrypt inquiries before upload; writable only by Super Admin."
+    },
+    "/security/vault_private": {
+      "schema": {
+        "$ref": "#/entities/EncryptionVaultPrivate"
+      },
+      "description": "Passphrase-encrypted RSA private key readable and writable exclusively by the Super Admin."
+    },
+    "/site_content/main": {
+      "schema": {
+        "$ref": "#/entities/SiteContent"
+      },
+      "description": "Full editable portfolio website CMS document readable publicly and writable exclusively by the Super Admin."
+    }
+  }
+}
